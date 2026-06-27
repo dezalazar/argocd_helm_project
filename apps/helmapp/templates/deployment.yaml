@@ -1,19 +1,31 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.namePrefix }}helm-app
+  name: {{ .Values.namePrefix }}hello-world-app
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app: {{ .Values.namePrefix }}helm-world
+      app: {{ .Values.namePrefix }}hello-world
   template:
     metadata:
       labels:
-        app: {{ .Values.namePrefix }}helm-world
+        app: {{ .Values.namePrefix }}hello-world
     spec:
       containers:
       - name: web-container
         image: nginxdemos/hello:{{ .Values.imageTag }}
         ports:
         - containerPort: 80
+        # 🚀 LA MAGIA DEL LIBRO: Lógica de control de Helm
+        {{- if .Values.isProduction }}
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "256Mi"
+          requests:
+            cpu: "200m"
+            memory: "128Mi"
+        {{- else }}
+        resources: {}
+        {{- end }}

@@ -1,3 +1,4 @@
 replicaCount: 3
 namePrefix: prd-helm-
 imageTag: plain-text  # Texto plano para producción
+isProduction: true # 🚀 AGREGAMOS ESTA BANDERA
