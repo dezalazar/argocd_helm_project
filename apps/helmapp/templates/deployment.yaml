@@ -18,7 +18,7 @@ spec:
         ports:
         - containerPort: 80
         # 🚀 LA MAGIA DEL LIBRO: Lógica de control de Helm
-        {{- if .Values.isProduction }}
+{{- if .Values.isProduction }}
         resources:
           limits:
             cpu: "500m"
@@ -26,6 +26,6 @@ spec:
           requests:
             cpu: "200m"
             memory: "128Mi"
-        {{- else }}
+{{- else }}
         resources: {}
-        {{- end }}
+{{- end }}
